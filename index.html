@@ -964,6 +964,102 @@ a.brand:hover{color:var(--flap)}
 .fin-tabla tfoot td{font-weight:700;border-bottom:0;padding-top:12px}
 @media (max-width:980px){.fin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fin-k.big{grid-column:1/-1}.fin-grid{grid-template-columns:1fr}}
 @media (max-width:520px){.fin-sec{grid-template-columns:1fr;justify-items:center}.fin-sec .brk{width:100%}.fin-mon{grid-template-columns:1fr}.fin-p{grid-template-columns:auto 1fr auto}.fin-p .btn{grid-column:2/-1;justify-self:start}}
+
+/* ---------- Navegación tipo app: menú lateral (compu) y barra inferior (celular) ---------- */
+.tabs-shell .wrap{padding:0;max-width:none}
+.tabs{display:flex;flex-direction:column;gap:2px;padding:14px 10px;overflow:visible}
+.nv-tit{font:700 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 12px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--muted);padding:10px 12px;border-radius:12px;font:500 15px var(--f-body);text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.nv:hover{background:var(--hover,var(--soft));color:var(--ink)}
+.nv-i{width:22px;height:22px;flex:none;display:grid;place-items:center}
+.nv-i svg{width:20px;height:20px}
+.nv-t{flex:1;min-width:0}
+.nv-c{font:600 11.5px var(--f-mono);color:var(--muted);background:var(--glass-in,var(--soft));border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.nv[aria-current="page"]{color:var(--ink);background:var(--soft);font-weight:600}
+.nv[aria-current="page"] .nv-i{color:var(--accent)}
+.nv[aria-current="page"]::before{content:"";position:absolute;left:0;width:3px;height:22px;border-radius:3px;background:var(--grad)}
+.nv{position:relative}
+.nv-mas{display:none}
+@media (min-width:901px){
+  body.con-viaje .tabs-shell{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:0;bottom:0;width:228px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto;z-index:4}
+  body.con-viaje .board-shell, body.con-viaje main{margin-left:228px}
+}
+@media (max-width:900px){
+  body.con-viaje .tabs-shell{position:fixed;top:auto;left:0;right:0;bottom:0;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);z-index:8}
+  .tabs{flex-direction:row;padding:6px 6px;gap:0}
+  .nv-tit{display:none}
+  .nv{flex:1;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;text-align:center;border-radius:10px}
+  .nv:not(.pri){display:none}
+  .nv.nv-mas{display:flex}
+  .nv-mas.act{color:var(--accent)}
+  .nv-c{display:none}
+  .nv[aria-current="page"]::before{left:30%;right:30%;top:0;width:auto;height:3px}
+  body.con-viaje main{padding-bottom:84px}
+  body.con-viaje #chatFab{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+  body.nav-abierta .tabs{flex-wrap:wrap}
+  body.nav-abierta .nv:not(.pri){display:flex;flex:0 0 25%}
+  body.nav-abierta .tabs-shell{box-shadow:0 -20px 40px -10px rgba(0,0,0,.35)}
+}
+/* Encabezado compacto fuera del Inicio */
+.board-shell.compacto .flap{font-size:clamp(17px,2.4vw,24px)}
+.board-shell.compacto .frase-dest,.board-shell.compacto .meta-line+.meta-line,.board-shell.compacto .total .sub,.board-shell.compacto .eyebrow{display:none}
+.board-shell.compacto.con-fotos .board,.board-shell.compacto .board{padding-top:14px;padding-bottom:16px}
+.board-shell.compacto .total .amt{font-size:clamp(20px,2.4vw,26px)}
+.board-shell.compacto .countdown.cd-big{padding:7px 14px;font-size:14px}
+@media (max-width:700px){
+  .board-shell.compacto .meta-line{display:none}
+  .board-shell.compacto .flap{font-size:14px}
+  .board-shell.compacto .board .wrap{grid-template-columns:1fr auto;align-items:center;gap:8px}
+  .board-shell.compacto .total{align-items:flex-end;text-align:right}
+  .board-shell.compacto .countdown.cd-big{margin:0 0 4px}
+  .top .wrap{gap:8px}
+  .btn-ghost-dark{padding:6px 10px;font-size:13px}
+  #btnRefrescar{display:none}
+}
+/* Sub-solapas de Reservas */
+.sub-res{display:flex;gap:8px;flex-wrap:wrap}
+.sub-res button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass-in,var(--card));color:var(--muted);border-radius:999px;padding:8px 16px;font:500 14.5px var(--f-body)}
+.sub-res .dot{width:8px;height:8px;border-radius:50%;background:var(--sc)}
+.sub-res .ct{font:600 11.5px var(--f-mono);opacity:.75}
+.sub-res button[aria-selected="true"]{color:var(--ink);border-color:var(--sc);background:var(--soft);font-weight:600}
+/* Inicio: tablero de tarjetas */
+.ini-acc{display:flex;gap:10px;flex-wrap:wrap}
+.ini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ini-card{position:relative;display:grid;align-content:start;gap:14px;padding:18px;border-radius:20px;background:var(--glass,var(--card));border:1px solid var(--line);box-shadow:var(--shadow,none);cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;min-height:190px;min-width:0}
+.ini-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--cc)}
+.ini-card::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--cc);opacity:.07;pointer-events:none}
+.ini-card:hover,.ini-card:focus-visible{transform:translateY(-3px);border-color:var(--cc);box-shadow:0 20px 40px -24px var(--cc)}
+.ini-top{display:flex;align-items:center;gap:10px}
+.ini-top h3{margin:0;font-size:16px;flex:1}
+.ini-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--cc);color:#fff;flex:none;box-shadow:0 8px 18px -8px var(--cc)}
+.ini-ic svg{width:19px;height:19px}
+.ini-ir{font-size:12.5px;color:var(--muted);white-space:nowrap;transition:color .2s}
+.ini-card:hover .ini-ir{color:var(--cc)}
+.ini-body{display:grid;gap:8px;min-width:0}
+.ini-big{font:700 22px/1.15 var(--f-display);letter-spacing:-.02em}
+.ini-big span{font-weight:500;color:var(--muted);font-size:17px}
+.ini-p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.ini-ev{font-size:15px;font-weight:500;padding-left:10px;border-left:3px solid var(--sc)}
+.ini-ev .code{font-family:var(--f-mono)}
+.ini-mini{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ini-mini .mono{margin-right:6px}
+.ini-row{display:flex;align-items:center;gap:14px;min-width:0}
+.ini-row>div{min-width:0}
+.ring{width:64px;height:64px;flex:none}
+.ring text{font:700 13px var(--f-display);fill:var(--ink)}
+.ini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ini-stats div{display:grid;gap:2px;padding:10px;border-radius:12px;background:var(--glass-in,var(--soft));border:1px solid var(--line)}
+.ini-stats b{font:700 20px var(--f-display)}
+.ini-stats span{font-size:12px;color:var(--muted);line-height:1.25}
+.ini-aviso{margin:0;font-size:13px;color:var(--warn);font-weight:600}
+.ini-kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.ini-kv span{color:var(--muted)} .ini-kv b{text-align:right;font-weight:600}
+.bd-ob{color:var(--danger);font-size:10px;vertical-align:1px}
+.ini-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ini-chips span{font-size:13.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.ini-chips i{font:500 11px var(--f-mono);color:var(--muted);margin-left:5px;font-style:normal}
+.ini-fl{color:var(--muted);font-weight:400}
+.ini-row .avatares,.ini-row .avs{flex:none}
 /* =====================================================================
    EMBARKA · tema "Aurora": claro de día, oscuro de noche (sigue a la compu)
    ===================================================================== */
@@ -1868,6 +1964,10 @@ const LP_ICONOS = {
   alerta: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.01"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   mapa: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  casa: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  valija: '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/>',
+  mas: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
 };
 const lpIcono = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LP_ICONOS[k]}</svg>`;
 const FUNCIONES = [
@@ -2466,6 +2566,7 @@ function render() {
   if (v && v.id !== actual) { actual = v.id; }
   renderTripSel();
   renderBoard(v);
+  $("#boardShell").classList.toggle("compacto", tab !== "resumen");
   renderTabs(v);
   renderView(v);
 }
@@ -2551,19 +2652,35 @@ function renderBoard(v) {
   actualizarFotos(v);
 }
 
+const NAV = [
+  ["resumen", "Inicio", "casa", true], ["agenda", "Agenda", "cal", true], ["reservas", "Reservas", "avion", true],
+  ["finanzas", "Finanzas", "plata", true], ["destino", "Destino", "globo"], ["ruta", "Ruta", "mapa"],
+  ["checklist", "Equipaje", "valija"], ["docs", "Documentos", "pasaporte"], ["grupo", "Tripulación", "grupo"],
+];
+const navActiva = () => ORDEN.includes(tab) ? "reservas" : tab;
+let ultimaReserva = "traslados";
 function renderTabs(v) {
   $("#tabsShell").hidden = !v;
+  document.body.classList.toggle("con-viaje", !!v);
   if (!v) return;
   const ck = checklist.filter((c) => c.viaje === v.id);
-  const nRuta = ((v.ruta && v.ruta.ciudades) || []).length;
-  const t = [["resumen", "Resumen", null, null], ["finanzas", "Finanzas", "var(--ok)", null], ["ruta", "Ruta", "var(--flap)", nRuta || null], ...ORDEN.map((k) => [k, SECCIONES[k].nombre, `var(--c-${k})`, itemsDe(v.id, k).length]),
-    ["checklist", "Checklist", "var(--accent)", ck.length ? `${ck.filter((c) => c.hecho).length}/${ck.length}` : null],
-    ["docs", "Documentación", "var(--muted)", docsDe(v).length || null]];
-  $("#tabs").innerHTML = t.map(([k, n, c, ct]) => `<button class="tab" role="tab" type="button" data-k="${k}" aria-selected="${tab === k}" ${c ? `style="--sc:${c}"` : ""}>${c ? `<span class="dot"></span>` : ""}${n}${ct ? `<span class="ct">${ct}</span>` : ""}</button>`).join("");
-  $("#tabs").querySelectorAll(".tab").forEach((b) => b.onclick = () => go(b.dataset.k));
+  const cnt = {
+    reservas: itemsDe(v.id).length || null,
+    ruta: ((v.ruta && v.ruta.ciudades) || []).length || null,
+    checklist: ck.length ? `${ck.filter((c) => c.hecho).length}/${ck.length}` : null,
+    docs: docsDe(v).length || null,
+    grupo: (miembrosCache[v.id] || []).length > 1 ? (miembrosCache[v.id] || []).length : null,
+  };
+  const act = navActiva();
+  const item = ([k, n, ic, pri]) => `<button class="nv${pri ? " pri" : ""}" type="button" data-k="${k}" aria-current="${act === k ? "page" : "false"}"><span class="nv-i">${lpIcono(ic)}</span><span class="nv-t">${n}</span>${cnt[k] ? `<span class="nv-c">${cnt[k]}</span>` : ""}</button>`;
+  const masActiva = NAV.some(([k, , , pri]) => !pri && k === act);
+  $("#tabs").innerHTML = `<div class="nv-tit">${esc(limpiarLugar(v.destino || "Mi viaje"))}</div>${NAV.map(item).join("")}
+    <button class="nv nv-mas${masActiva ? " act" : ""}" type="button" id="btnNavMas" aria-expanded="false"><span class="nv-i">${lpIcono("mas")}</span><span class="nv-t">Más</span></button>`;
+  $("#tabs").querySelectorAll(".nv[data-k]").forEach((b) => b.onclick = () => { document.body.classList.remove("nav-abierta"); go(b.dataset.k); });
+  $("#btnNavMas").onclick = () => { const ab = document.body.classList.toggle("nav-abierta"); $("#btnNavMas").setAttribute("aria-expanded", ab); };
 }
 
-function go(k) { tab = k; render(); window.scrollTo({ top: 0 }); }
+function go(k) { if (k === "reservas") k = ultimaReserva; if (ORDEN.includes(k)) ultimaReserva = k; tab = k; render(); window.scrollTo({ top: 0 }); }
 
 function statusBar() {
   if (avisoCarga) return `<div class="status warn">${esc(avisoCarga)}</div>`;
@@ -2602,15 +2719,19 @@ function renderView(v) {
     return;
   }
   el.dataset.rutaKey = "";
-  if (tab === "resumen") el.innerHTML = statusBar() + renderResumen(v);
+  if (tab === "resumen") el.innerHTML = statusBar() + renderInicio(v);
+  else if (tab === "agenda") el.innerHTML = statusBar() + renderAgenda(v);
+  else if (tab === "destino") el.innerHTML = statusBar() + renderDestino(v);
+  else if (tab === "grupo") el.innerHTML = statusBar() + renderGrupo(v);
   else if (tab === "finanzas") el.innerHTML = statusBar() + renderFinanzas(v);
   else if (tab === "checklist") el.innerHTML = statusBar() + renderChecklist(v);
-  else if (tab === "docs") el.innerHTML = statusBar() + panelRequisitos(v) + renderDocs(v);
-  else el.innerHTML = statusBar() + renderSeccion(v, tab);
+  else if (tab === "docs") el.innerHTML = statusBar() + renderDocs(v);
+  else el.innerHTML = statusBar() + subReservas(v) + renderSeccion(v, tab);
   conectarExtras(el, v);
   el.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const it = items.find((i) => i.id === b.dataset.open); if (it) openItemEditor(it.seccion, it); });
   el.querySelectorAll("[data-add]").forEach((b) => b.onclick = () => openItemEditor(b.dataset.add, null));
   el.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go));
+  el.querySelectorAll(".ini-card").forEach((c) => c.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(c.dataset.go); } });
   el.querySelectorAll("[data-fin-pagar]").forEach((b) => b.onclick = async () => {
     const it = items.find((i) => i.id === b.dataset.finPagar); if (!it) return;
     b.disabled = true;
@@ -2643,6 +2764,107 @@ function renderView(v) {
   el.querySelectorAll("[data-paste]").forEach((b) => b.onclick = abrirPegado);
   const bc = $("#btnCal"); if (bc) bc.onclick = () => exportarCal(bc);
   const bp = $("#btnPdf"); if (bp) bp.onclick = abrirExportarPdf;
+}
+
+/* ---------- Pantallas nuevas: Inicio (tablero), Agenda, Destino, Tripulación ---------- */
+function subReservas(v) {
+  return `<div class="sub-res" role="tablist" aria-label="Reservas">${ORDEN.map((k) => `<button type="button" role="tab" data-go="${k}" aria-selected="${tab === k}" style="--sc:var(--c-${k})"><span class="dot"></span>${SECCIONES[k].nombre}<span class="ct">${itemsDe(v.id, k).length}</span></button>`).join("")}</div>`;
+}
+function anillo(pct, color) {
+  const R = 26, C = 2 * Math.PI * R, l = Math.max(0, Math.min(1, pct)) * C;
+  return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${l.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">${Math.round(pct * 100)}%</text></svg>`;
+}
+function nochesCubiertas(v) {
+  const d1 = parseD(v.desde), d2 = parseD(v.hasta);
+  if (!d1 || !d2) return null;
+  const total = Math.max(0, dayDiff(d1, d2));
+  const set = new Set();
+  itemsDe(v.id, "alojamiento").forEach((i) => {
+    if (!i.checkin || !i.checkout) return;
+    const n = Math.max(0, dayDiff(parseD(i.checkin), parseD(i.checkout)));
+    for (let k = 0; k < n && k < 120; k++) { const d = parseD(i.checkin); d.setDate(d.getDate() + k); const f = isoLocal(d); if (f >= v.desde && f < v.hasta) set.add(f); }
+  });
+  return { total, cub: Math.min(set.size, total) };
+}
+function renderInicio(v) {
+  const todos = itemsDe(v.id), total = sum(todos), pagado = sum(todos.filter((i) => i.pagado));
+  const hoy = isoLocal(today());
+  const ev = eventosViaje(v), prox = ev.filter((e) => e.f >= hoy);
+  const sig = prox[0];
+  const cuandoTxt = (f) => { const n = dayDiff(today(), parseD(f)); return n === 0 ? "Hoy" : n === 1 ? "Mañana" : n < 7 ? `En ${n} días` : fmtD(f, { weekday: "short", day: "numeric", month: "short" }); };
+  const card = (go, ic, color, tit, cuerpo, pie) => `<div class="ini-card" data-go="${go}" role="button" tabindex="0" style="--cc:${color}"><div class="ini-top"><span class="ini-ic">${lpIcono(ic)}</span><h3>${tit}</h3><span class="ini-ir">${pie || "Ver"} →</span></div><div class="ini-body">${cuerpo}</div></div>`;
+  // 1. Lo próximo
+  const proximo = sig ? `<div class="ini-big">${esc(cuandoTxt(sig.f))}${sig.h ? ` <span>· ${esc(sig.h)}</span>` : ""}</div><div class="ini-ev" style="--sc:var(--c-${sig.k})">${sig.x}</div>${prox.slice(1, 3).map((e) => `<div class="ini-mini"><span class="mono">${esc(fmtD(e.f, { day: "numeric", month: "short" }))}</span> ${e.x}</div>`).join("")}`
+    : ev.length ? `<div class="ini-big">Viaje terminado</div><p class="ini-p">Mirá el resumen de gastos en Finanzas.</p>` : `<div class="ini-big">Todavía nada</div><p class="ini-p">Cargá tus pasajes y alojamientos y acá vas a ver lo que viene.</p>`;
+  // 2. Plata
+  const plata = `<div class="ini-row">${anillo(total ? pagado / total : 0, "var(--ok)")}<div><div class="ini-big">${money(total)}</div><p class="ini-p">${total - pagado > 0.5 ? `Falta pagar <b class="warn-t">${money(total - pagado)}</b>` : total ? "Todo pagado" : "Sin gastos todavía"}</p></div></div>`;
+  // 3. Reservas
+  const nc = nochesCubiertas(v);
+  const nVu = itemsDe(v.id, "traslados").length, nEx = itemsDe(v.id, "excursiones").length;
+  const reservas = `<div class="ini-stats"><div><b>${nVu}</b><span>${nVu === 1 ? "traslado" : "traslados"}</span></div><div><b>${nc ? `${nc.cub}/${nc.total}` : itemsDe(v.id, "alojamiento").length}</b><span>${nc ? "noches con alojamiento" : "alojamientos"}</span></div><div><b>${nEx}</b><span>${nEx === 1 ? "excursión" : "excursiones"}</span></div></div>${nc && nc.cub < nc.total ? `<p class="ini-aviso">Faltan ${nc.total - nc.cub} ${nc.total - nc.cub === 1 ? "noche" : "noches"} sin alojamiento</p>` : ""}`;
+  // 4. Lo indispensable (destino)
+  const e = eseDe(v);
+  if (!e && !eseEstado[eseClave(v)] && v.destino) setTimeout(() => cargarEsenciales(v), 0);
+  const p0 = e && e.paises && e.paises[0];
+  const destino = p0 ? `<div class="ini-kv"><span>Moneda</span><b>${esc(p0.moneda || "—")}${p0.codigo ? ` (${esc(p0.codigo)})` : ""}</b></div><div class="ini-kv"><span>Dólares</span><b>${esc(p0.dolares || "—")}</b></div><div class="ini-kv"><span>Enchufe</span><b>${esc(String(p0.enchufe || "—").split(/[.:;]/)[0])}</b></div>`
+    : `<p class="ini-p">${v.destino ? "Buscando moneda, pagos, enchufes y horario…" : "Cargá el destino del viaje."}</p>`;
+  // 5. Documentación
+  const rq = reqDe(v);
+  if (!rq && !reqEstado[reqClave(v)] && v.destino) setTimeout(() => cargarRequisitos(v), 0);
+  const obl = rq ? (rq.items || []).filter((i) => String(i.estado).toLowerCase() === "obligatorio") : [];
+  const docs = rq ? `<div class="ini-big">${obl.length} ${obl.length === 1 ? "requisito obligatorio" : "requisitos obligatorios"}</div>${obl.slice(0, 3).map((i) => { const t = (i.tarifas || []).find((x) => x.tuya); return `<div class="ini-mini"><span class="bd-ob">●</span> ${esc(i.titulo)}${(t && t.valor) || i.costo ? ` · <b>${esc((t && t.valor) || i.costo)}</b>` : ""}</div>`; }).join("")}<p class="ini-p">${docsDe(v).length} ${docsDe(v).length === 1 ? "documento cargado" : "documentos cargados"}</p>`
+    : `<p class="ini-p">Buscando visas, vacunas y tasas para tu pasaporte…</p>`;
+  // 6. Equipaje
+  const ck = checklist.filter((c) => c.viaje === v.id), hechos = ck.filter((c) => c.hecho).length;
+  const equipaje = ck.length ? `<div class="ini-row">${anillo(hechos / ck.length, "var(--accent)")}<div><div class="ini-big">${hechos} de ${ck.length}</div><p class="ini-p">${ck.length - hechos ? `Te faltan ${ck.length - hechos}: ${esc(ck.filter((c) => !c.hecho).slice(0, 2).map((c) => c.texto).join(", "))}${ck.length - hechos > 2 ? "…" : ""}` : "¡Todo listo!"}</p></div></div>` : `<p class="ini-p">Armá la lista de lo que tenés que llevar y hacer antes de salir.</p>`;
+  // 7. Tripulación
+  const ms = miembrosCache[v.id] || [];
+  const grupo = `<div class="ini-row">${avataresHtml(v)}<div><div class="ini-big">${ms.length > 1 ? `${ms.length} viajeros` : "Solo vos"}</div><p class="ini-p">${ms.length > 1 ? "Arman el viaje juntos" : "Invitá a quienes viajan con vos"}</p></div></div>`;
+  // 8. Ruta
+  const et = etapasDe(v);
+  const ruta = et.length ? `<div class="ini-chips">${et.map((x) => `<span>${esc(limpiarLugar(x.lugar))}<i>${nochesDe(x)}n</i></span>`).join('<b class="ini-fl">→</b>')}</div>` : `<p class="ini-p">Sumá las ciudades o islas y armamos el recorrido más barato en el mapa.</p>`;
+  return `${panelAlertas(v)}
+    <div class="ini-acc">
+      ${soloLectura ? "" : `<button class="btn" type="button" data-pdf>${docSvg} Cargar reserva (PDF)</button><button class="btn sec" type="button" data-paste>Pegar mail</button>`}
+      <button class="btn sec" type="button" id="btnPdf">${docSvg} Reservas en PDF</button>
+      <button class="btn sec" type="button" id="btnCal">${calSvg} Calendario</button>
+    </div>
+    <div class="ini-grid">
+      ${card("agenda", "cal", "#06B6D4", "Lo próximo", proximo, "Agenda")}
+      ${card("finanzas", "plata", "#10B981", "Plata", plata, "Finanzas")}
+      ${card("reservas", "avion", "#3B82F6", "Reservas", reservas, "Reservas")}
+      ${card("destino", "globo", "#8B5CF6", "Lo indispensable", destino, "Destino")}
+      ${card("docs", "pasaporte", "#F59E0B", "Documentación", docs, "Documentos")}
+      ${card("checklist", "valija", "#EC4899", "Equipaje", equipaje, "Equipaje")}
+      ${card("ruta", "mapa", "#14B8A6", "Recorrido", ruta, "Ruta")}
+      ${card("grupo", "grupo", "#6366F1", "Tripulación", grupo, "Tripulación")}
+    </div>
+    ${panelPrimerosPasos(v)}`;
+}
+function renderAgenda(v) {
+  const ev = eventosViaje(v);
+  const byDay = {};
+  ev.forEach((e) => (byDay[e.f] = byDay[e.f] || []).push(e));
+  const agenda = Object.keys(byDay).length ? Object.entries(byDay).map(([f, list]) => {
+    const d = parseD(f);
+    return `<div class="ag-day"><div class="ag-date">${esc(d.toLocaleDateString("es-AR", { weekday: "short" }))}<b>${d.getDate()}</b>${esc(d.toLocaleDateString("es-AR", { month: "short" }))}</div>
+      <div class="ag-list">${list.map((e) => `<div class="ag-item" style="--sc:var(--c-${e.k})"><span class="t">${esc(e.h || "—")}</span><span class="d"></span><span class="x">${e.x}</span></div>`).join("")}</div></div>`;
+  }).join("") : `<p class="notes" style="margin:0">Cuando cargues vuelos, alojamientos o excursiones con fecha, aparecen acá en orden.</p>`;
+  return `<div class="sec-head"><div><h2>Agenda</h2><div class="sub">El viaje día por día</div></div></div>
+    ${panelHoy(v, ev)}
+    ${panelIdaVuelta(v)}
+    <div class="sum-grid">
+      <div class="panel"><div class="sec-head"><h3>Día por día</h3></div><div class="agenda">${agenda}</div></div>
+      <div class="sum-col">${panelRecorrido(v)}${v.notas ? `<div class="panel"><h3>Notas del viaje</h3><div class="notes">${esc(v.notas)}</div></div>` : ""}</div>
+    </div>`;
+}
+function renderDestino(v) {
+  return `<div class="sec-head"><div><h2>${esc(limpiarLugar(v.destino || "Destino"))}</h2><div class="sub">Lo que tenés que saber antes de ir</div></div></div>
+    ${panelEsenciales(v)}${panelRequisitos(v)}${panelInspiracion(v)}`;
+}
+function renderGrupo(v) {
+  return `<div class="sec-head"><div><h2>Tripulación</h2><div class="sub">Quiénes viajan y cómo están las cuentas</div></div></div>
+    ${panelTripulacion(v)}${panelCuentas(v) || `<div class="panel"><p class="notes" style="margin:0">Cuando sean dos o más y cada gasto diga quién pagó, acá aparece cuánto le debe cada uno a cada uno.</p></div>`}`;
 }
 
 function renderResumen(v) {
